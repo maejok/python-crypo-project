@@ -1,0 +1,148 @@
+[
+  {
+    "id": 1,
+    "criterion": "Identifies that the Jacobian Lipschitz constant for a tanh network is L = sigma_2 * sqrt(sum ||x_j||^4) / sqrt(m), obtaining L approximately 0.707 to tolerance 0.01",
+    "category": "Browsing",
+    "weight": 3,
+    "justification": "Requires finding the explicit expression for L from the NTK literature on smooth activations",
+    "source": "https://arxiv.org/abs/2412.14031"
+  },
+  {
+    "id": 2,
+    "criterion": "Retrieves the optimal constant damping formula rho* = lambda^2/(1+lambda^2) for Levenberg-Marquardt dynamics in the overparameterized regime",
+    "category": "Browsing",
+    "weight": 4,
+    "justification": "Core formula from the Riemannian GN analysis that must be found in the literature",
+    "source": "https://arxiv.org/abs/2412.14031"
+  },
+  {
+    "id": 3,
+    "criterion": "Retrieves the convergence rate simplification: with optimal damping, the exponent reduces to nu*(1+lambda^2), independent of lambda conditioning",
+    "category": "Browsing",
+    "weight": 5,
+    "justification": "Key theoretical insight that preconditioning removes dependence on NTK minimum eigenvalue",
+    "source": "https://arxiv.org/abs/2412.14031"
+  },
+  {
+    "id": 4,
+    "criterion": "Identifies the adaptive damping schedule rho_t = a*lambda_t^2/(1+a*lambda_t^2) and its convergence rate formula from the GN dynamics literature",
+    "category": "Browsing",
+    "weight": 3,
+    "justification": "Requires browsing for the specific adaptive scheme and its rate characterization",
+    "source": "https://arxiv.org/abs/2412.14031"
+  },
+  {
+    "id": 5,
+    "criterion": "Retrieves the predictor Lipschitz bound for deep networks involving activation bounds, width scaling, and depth from the stochastic GN stability analysis",
+    "category": "Browsing",
+    "weight": 4,
+    "justification": "Requires finding the specific Lip_phi formula with kappa_C and zeta_C terms",
+    "source": "https://arxiv.org/abs/2511.03972"
+  },
+  {
+    "id": 6,
+    "criterion": "Retrieves the SA-GD empirical risk bound structure combining distance decay and flatness gap terms from the sharpness-aware optimization literature",
+    "category": "Browsing",
+    "weight": 4,
+    "justification": "Requires finding the specific SAER convergence bound with the max(r-rho,0)^2 term",
+    "source": "https://arxiv.org/abs/2511.03548"
+  },
+  {
+    "id": 7,
+    "criterion": "Correctly computes the convergence exponent R_c = 1.005 to tolerance 1e-3",
+    "category": "Scientific Reasoning",
+    "weight": 6,
+    "justification": "Tests algebraic simplification of the damping-rate formula at optimal rho*"
+  },
+  {
+    "id": 8,
+    "criterion": "Correctly computes the adaptive rate R_a = 1.005 to tolerance 1e-3",
+    "category": "Scientific Reasoning",
+    "weight": 4,
+    "justification": "Tests substitution into the adaptive damping convergence formula with a=1"
+  },
+  {
+    "id": 9,
+    "criterion": "Correctly computes the minimum scaling alpha_min*sqrt(m) approximately 5656.85 to tolerance 1.0",
+    "category": "Scientific Reasoning",
+    "weight": 5,
+    "justification": "Tests correct assembly of the kernel non-degeneracy scaling condition"
+  },
+  {
+    "id": 10,
+    "criterion": "Correctly computes log10(alpha_min*sqrt(m)) approximately 3.7526 to tolerance 0.01",
+    "category": "Scientific Reasoning",
+    "weight": 3,
+    "justification": "Tests correct logarithmic transformation of the scaling factor"
+  },
+  {
+    "id": 11,
+    "criterion": "Correctly computes the parameter neighborhood radius r_C = 2*lambda/L approximately 0.2 to tolerance 0.01",
+    "category": "Scientific Reasoning",
+    "weight": 3,
+    "justification": "Tests the invariant set radius calculation connecting eigenvalue and Lipschitz constant"
+  },
+  {
+    "id": 12,
+    "criterion": "Correctly computes the predictor Lipschitz constant Lip_phi = 1.101 to tolerance 0.01",
+    "category": "Scientific Reasoning",
+    "weight": 5,
+    "justification": "Tests correct evaluation of the multi-factor Lipschitz bound with depth H=1 simplification"
+  },
+  {
+    "id": 13,
+    "criterion": "Correctly computes the curvature interaction epsilon approximately 50.74 to tolerance 0.5",
+    "category": "Scientific Reasoning",
+    "weight": 5,
+    "justification": "Tests assembly of the stability epsilon from Hessian Lipschitz, loss Lipschitz, and batch size"
+  },
+  {
+    "id": 14,
+    "criterion": "Correctly computes the SA-GD bound as 0.014 to tolerance 1e-3",
+    "category": "Scientific Reasoning",
+    "weight": 4,
+    "justification": "Tests correct evaluation of the sharpness-aware risk bound with flatness gap"
+  },
+  {
+    "id": 15,
+    "criterion": "Implements the Jacobian Lipschitz constant computation using element-wise fourth power norms before summation and square root",
+    "category": "Coding",
+    "weight": 3,
+    "justification": "Tests correct vectorized computation of sum of ||x_j||^4 before division by sqrt(m)"
+  },
+  {
+    "id": 16,
+    "criterion": "Implements the damping optimization by computing rho* as a ratio involving lambda^2, not lambda",
+    "category": "Coding",
+    "weight": 4,
+    "justification": "Tests that the code squares lambda correctly in the damping formula (common error: using lambda instead of lambda^2)"
+  },
+  {
+    "id": 17,
+    "criterion": "Implements the Lipschitz predictor bound with the correct exponent (H-1) applied to (sigma_1 * kappa_C), yielding 1.0 for H=1",
+    "category": "Coding",
+    "weight": 4,
+    "justification": "Tests correct depth-dependent exponentiation — a depth-1 network should produce exponent 0"
+  },
+  {
+    "id": 18,
+    "criterion": "Implements the Hessian Lipschitz constant using both linear and quadratic terms in H*kappa_C^(H-1)/sqrt(m)",
+    "category": "Coding",
+    "weight": 4,
+    "justification": "Tests that both the first-order and second-order width-dependent terms are included"
+  },
+  {
+    "id": 19,
+    "criterion": "Implements the SA-GD bound using max(r - rho_flat, 0) before squaring, not max(r - rho_flat, 0)^2 computed differently",
+    "category": "Coding",
+    "weight": 3,
+    "justification": "Tests correct order of operations: clamp to non-negative first, then square"
+  },
+  {
+    "id": 20,
+    "criterion": "Final assembled diagnostic S = 80.0059 to tolerance 0.01",
+    "category": "Scientific Reasoning",
+    "weight": 9,
+    "justification": "Tests correct integration of all six quantities into the final composite diagnostic"
+  }
+]

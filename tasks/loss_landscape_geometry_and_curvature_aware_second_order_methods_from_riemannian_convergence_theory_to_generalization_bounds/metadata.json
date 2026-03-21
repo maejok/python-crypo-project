@@ -1,0 +1,8 @@
+{
+  "problem_id": "curvature_gn_convergence",
+  "subject": "math",
+  "subject_area": "optimization_and_control",
+  "difficulty": "hard",
+  "problem_type": "numerical",
+  "answer_type": "float"
+}
